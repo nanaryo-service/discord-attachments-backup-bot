@@ -1,11 +1,11 @@
 import { backup } from './backup';
 
 export default {
-	async fetch(request, env, ctx): Promise<Response> {
-		ctx.waitUntil(backup(env));
+	async scheduled(_controller, env): Promise<void> {
+		await backup(env);
+	},
 
-		return new Response('Accepted', {
-			status: 202,
-		});
+	async fetch(): Promise<Response> {
+		return new Response('Discord attachment backup is scheduled every 10 minutes.');
 	},
 } satisfies ExportedHandler<Env>;

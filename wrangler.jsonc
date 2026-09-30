@@ -2,6 +2,8 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "discord-attachments-backup-bot",
 	"main": "src/index.ts",
+	"workers_dev": false,
+	"preview_urls": false,
 	"compatibility_date": "2026-09-03",
 	"observability": {
 		"enabled": true
